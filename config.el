@@ -451,8 +451,9 @@
   (advice-add 'cape--dict-list :override #'dtm-cape--dict-list-a))
 
 (with-eval-after-load 'consult
-  ;; Ignore empty/whitespace strings
-  (consult-customize consult-yank-pop :predicate (lambda (el) (not (string-blank-p el))))
+  ;; Hide single char and blank strings
+  (consult-customize consult-yank-pop :predicate
+                     (lambda (el) (and (length> el 1) (not (string-blank-p el)))))
 
   ;; Set default selection for `consult-theme' based on `dtm-recommend-theme'
   (consult-customize consult-theme :default (symbol-name (dtm-recommend-theme)))
