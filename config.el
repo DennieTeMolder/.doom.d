@@ -283,7 +283,10 @@
 (with-eval-after-load 'doom-themes-base
   ;; Distinguish the current `isearch' from `lazy-highlight' like evil-search
   (setf (cdr (assq 'isearch doom-themes-base-faces))
-        (cdr (assq 'evil-ex-search doom-themes-base-faces))))
+        (cdr (assq 'evil-ex-search doom-themes-base-faces)))
+
+  (setf (cdr (assq 'org-headline-done doom-themes-base-faces))
+        (cdr (assq 'font-lock-comment-face doom-themes-base-faces))))
 
 (with-eval-after-load 'isearch
   ;; Perform lax matching across new lines and comment chars
