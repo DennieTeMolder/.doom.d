@@ -891,8 +891,11 @@ Else call `lispy-eval-and-insert'."
 (defun dtm/lispy-paste-before (arg)
   "Version of `lispy-paste' that pastes before the cursor."
   (interactive "p")
-  (lispy-paste arg)
-  (ignore-errors (lispy-different)))
+  (save-excursion
+    (when (eq arg 1)
+      (backward-char)
+      (insert " "))
+    (lispy-paste arg)))
 
 ;;* Lispyville
 (defmacro dtm-lispyville-smart-remap (evil-fn lispy-fn)
