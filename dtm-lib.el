@@ -1986,26 +1986,31 @@ Intended as :override `'ctrlf--evil-remember-search-string' advice."
                               ctrlf--case-fold-search-last-guessed
                             ctrlf--case-fold-search)))
         (add-to-history 'evil-ex-search-history translated-str)
-        (setq evil-ex-search-direction (if ctrlf--backward-p 'backward 'forward)
-              evil-ex-search-pattern (list translated-str ignore-case t)
+        (setq evil-ex-search-pattern (list translated-str ignore-case t)
               evil-ex-search-start-point ctrlf--starting-point
               evil-ex-search-offset nil
+              ;; evil-ex-search-direction (if ctrlf--backward-p 'backward 'forward)
               evil-ex-last-was-search t)
         (when evil-ex-search-persistent-highlight
           (evil-ex-search-activate-highlight evil-ex-search-pattern)))))
   str)
 
 (defun dtm-ctrlf--evil-set-jump-a ()
-  "Reduce number of stored Evil jumps.
+  "Reduce number of stored Evil jumps and set `evil-ex-search-direction'.
 Only stores the location before search started (no intermediate/final matches).
 Also doesn't store the location if search was canceled.
 Intended as `ctrlf--evil-set-jump' :override advice. "
-  (when (and (eq this-command 'exit-minibuffer)
-             (fboundp 'evil-set-jump))
-    (with-selected-window (or (minibuffer-selected-window) (selected-window))
-      (save-excursion
-        (goto-char ctrlf--starting-point)
-        (evil-set-jump)))))
+  (unless ctrlf--active-p
+    (cond ((eq this-command 'exit-minibuffer)
+           (when (fboundp 'evil-set-jump)
+             (with-selected-window (or (minibuffer-selected-window) (selected-window))
+               (save-excursion
+                 (goto-char ctrlf--starting-point)
+                 (evil-set-jump)))))
+          ((string-match-p "\\<forward\\>" (symbol-name this-command))
+           (setq evil-ex-search-direction 'forward))
+          ((string-match-p "\\<backward\\>" (symbol-name this-command))
+           (setq evil-ex-search-direction 'backward)))))
 
 (defun dtm/ctrlf-evil-substitute ()
   "Run `evil-ex' substitute with the current/last CTRLF search query.
