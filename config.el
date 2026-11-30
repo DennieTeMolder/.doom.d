@@ -230,21 +230,6 @@
         "'" #'evil-goto-mark
         "`" #'evil-goto-mark-line))
 
-(with-eval-after-load 'evil-snipe
-  ;; Make snipe commands (bound to f,F,t,T,s,S) go beyond the current line
-  (setq evil-snipe-scope 'visible
-        evil-snipe-repeat-keys nil)
-
-  (add-to-list 'evil-snipe-disabled-modes 'pdf-view-mode)
-
-  ;; Swap evil-snipe repeat keys
-  (map! :map evil-snipe-override-local-mode-map
-        :m "," #'evil-snipe-repeat
-        :m ";" #'evil-snipe-repeat-reverse
-        :map evil-snipe-parent-transient-map
-        "," #'evil-snipe-repeat
-        ";" #'evil-snipe-repeat-reverse))
-
 (with-eval-after-load 'evil-collection
   ;; BUG: inhibit-insert-state inhibits all replace bindings but `evil-enter-replace-state'
   (advice-add 'evil-collection-inhibit-insert-state :after #'dtm-evil-collection-inhibit-insert-state-a)
@@ -274,6 +259,26 @@
   ;; BUG: fix incorrect search count
   ;; Related?: https://github.com/emacsorphanage/anzu/issues/103
   (advice-add 'evil-anzu-search-next :around #'dtm-evil-anzu-search-next-a))
+
+(with-eval-after-load 'evil-snipe
+  ;; Make snipe commands (bound to f,F,t,T,s,S) go beyond the current line
+  (setq evil-snipe-scope 'visible
+        evil-snipe-repeat-keys nil)
+
+  (add-to-list 'evil-snipe-disabled-modes 'pdf-view-mode)
+
+  ;; Swap evil-snipe repeat keys
+  (map! :map evil-snipe-override-local-mode-map
+        :m "," #'evil-snipe-repeat
+        :m ";" #'evil-snipe-repeat-reverse
+        :map evil-snipe-parent-transient-map
+        "," #'evil-snipe-repeat
+        ";" #'evil-snipe-repeat-reverse))
+
+(with-eval-after-load 'evil-easymotion
+  ;; Use "g s i" to move by indentation
+  (define-key evilem-map "i" #'evilem-motion-next-line-first-non-blank)
+  (define-key evilem-map "I" #'evilem-motion-previous-line-first-non-blank))
 
 (with-eval-after-load 'doom-themes-base
   ;; Distinguish the current `isearch' from `lazy-highlight' like evil-search
