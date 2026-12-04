@@ -1816,6 +1816,14 @@ with `dtm-cape-ess-r-object-completion'."
                    #'ess-filename-completion)
     (setq-local completion-at-point-functions)))
 
+(defun dtm-inferior-ess-fontify-region-a (_beg end &rest _)
+  "Fix \"Cannot syntax-propertize N..M because of narrowing!\" warnings.
+Intened as `inferior-ess-fontify-region' :before advice.
+Ref: https://github.com/emacs-ess/ESS/issues/1343"
+  (save-restriction
+    (widen)
+    (syntax-propertize end)))
+
 ;;* Python/Elpy
 (defun dtm-inferior-python-mode-h ()
   "Restores `comint-postoutput-scroll-to-bottom'."
