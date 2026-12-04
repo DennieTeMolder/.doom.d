@@ -1422,6 +1422,10 @@
   (advice-add 'ess-r-package-completion :around #'dtm-ignore-user-error-a)
   (advice-add 'ess-r-object-completion :around #'dtm-ignore-user-error-a)
 
+  ;; Register jumps when moving after eval
+  (advice-add 'ess-skip-thing :around #'doom-set-jump-a)
+  (advice-add 'ess-eval-region :around #'dtm-set-jump-a)
+
   ;; BUG: fix "Cannot syntax-propertize N..M because of narrowing!"
   (advice-add 'inferior-ess-fontify-region :before #'dtm-inferior-ess-fontify-region-a)
 

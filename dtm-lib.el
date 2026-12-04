@@ -56,7 +56,7 @@ If NAME is not provided `buffer-file-name' is used."
 
 (defun dtm-point-mark-same-line-p ()
   "Returns t if point and mark are on the same line"
-  (<= (line-beginning-position) (mark) (line-end-position)))
+  (<= (pos-bol) (mark) (pos-eol)))
 
 (defun dtm-deactivate-mark ()
   "Run `deactivate-mark', keeping point left if `dtm-point-mark-same-line-p'."
@@ -135,6 +135,16 @@ pairs like `set-face-attribute', or a plist."
   "Register a jump of enclosing function was called interactively"
   '(and (called-interactively-p 'any)
         (better-jumper-set-jump)))
+
+(defun dtm-set-jump-a (orig-fn &rest args)
+  "Variation on `doom-set-jump-maybe-a' that stores `mark' for regions."
+  (if (not (region-active-p))
+      (apply #'doom-set-jump-maybe-a orig-fn args)
+    (unless (dtm-point-mark-same-line-p)
+      (better-jumper-set-jump (mark)))
+    (let ((evil--jumps-jumping t)
+          (better-jumper--jumping t))
+      (apply orig-fn args))))
 
 ;;* General advice
 (defun dtm-ignore-user-error-a (orig-fun &rest args)
