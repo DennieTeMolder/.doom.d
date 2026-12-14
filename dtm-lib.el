@@ -140,8 +140,10 @@ pairs like `set-face-attribute', or a plist."
   "Variation on `doom-set-jump-maybe-a' that stores `mark' for regions."
   (if (not (region-active-p))
       (apply #'doom-set-jump-maybe-a orig-fn args)
-    (unless (dtm-point-mark-same-line-p)
-      (better-jumper-set-jump (mark)))
+    (when-let* (((bound-and-true-p evil-visual-mark))
+                (pos (marker-position evil-visual-mark)))
+      (unless (<= (pos-bol) pos (pos-eol))
+        (better-jumper-set-jump pos)))
     (let ((evil--jumps-jumping t)
           (better-jumper--jumping t))
       (apply orig-fn args))))
