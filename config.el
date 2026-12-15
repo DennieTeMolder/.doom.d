@@ -468,7 +468,10 @@
   (evil-declare-insert-at-point-repeat #'consult-yank-pop)
 
   ;; Make SPC i r paste over highlighted text in visual state as expected
-  (advice-add 'consult-register-load :around #'dtm-consult-register-load-a))
+  (advice-add 'consult-register-load :around #'dtm-consult-register-load-a)
+
+  ;; Give headings a fixed text height
+  (advice-add 'consult-org--headings :filter-return #'dtm-consult-org-headings-a))
 
 (with-eval-after-load 'consult-imenu
   ;; Should match entries from `imenu-generic-expression'

@@ -1188,8 +1188,11 @@ Intended for `markdown-mode-hook'."
 (defun dtm-org-mode-setup-h ()
   "Personal org-mode customisation's after mode startup"
   (unless (dtm-org-limit-styling-p)
-    (setq-local line-spacing dtm-org-line-spacing
-                org-pretty-entities t)
+    (if (version< emacs-version "31")
+        (setq-local line-spacing dtm-org-line-spacing)
+      (let ((spacing (/ dtm-org-line-spacing 2)))
+        (setq-local line-spacing (cons spacing spacing))))
+    (setq-local org-pretty-entities t)
     (org-appear-mode +1)
     (+word-wrap-mode +1)
     (+zen-light/toggle +1)
