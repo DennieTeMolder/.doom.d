@@ -104,7 +104,9 @@
       :desc "List project todos" "p t" #'magit-todos-list
 
       ;; Search
-      :desc "Search other directory" "s D" #'dtm/search-other-dir-select
+      (:prefix "s"
+       :desc "Search other directory" "D" #'dtm/search-other-dir-select
+       :desc "Imenu"                  "i" #'dtm/consult-imenu)
 
       ;; Toggles
       (:prefix "t"

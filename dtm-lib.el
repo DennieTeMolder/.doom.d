@@ -1055,6 +1055,22 @@ Intended as `consult-register-load' :around advice"
            (evil-paste-from-register reg))
     (apply orig-fn args)))
 
+(defun dtm/consult-imenu ()
+  "Wrapper for `consult-imenu' diverts to mode specific commands."
+  (interactive)
+  (if (derived-mode-p 'org-mode)
+      (consult-org-heading)
+    (consult-imenu)))
+
+(defun dtm-consult-org-headings-a (headings)
+  "Sets height display property of HEADINGS to 1.
+Intended as `consult-org--headings' :filter-return advice."
+  (mapc (lambda (heading)
+          (add-display-text-property 0 (1- (length heading))
+                                     'height 1.0
+                                     heading))
+        headings))
+
 ;;* Corfu/Cape
 (defun dtm/corfu-complete-always ()
   "Wrapper for `corfu-complete' that accepts the first selection when none
